@@ -26,7 +26,7 @@ export default async function ContactPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
       <JsonLd data={contactPage} />
       <PageHero
-        index="06"
+        index="07"
         title="Contact"
         display={
           <>

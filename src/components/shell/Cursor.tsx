@@ -108,16 +108,18 @@ export function Cursor() {
     gsap.to(text.current, { autoAlpha: 0, duration: 0.2 });
   }, [pathname]);
 
+  // Topmost layer: the native cursor is hidden site-wide, so the custom one must stay above
+  // every overlay (pop-ups, dialogs, the page transition). It never takes clicks.
   return (
     <div className="cursor" aria-hidden="true">
       <div
         ref={ring}
-        className="pointer-events-none fixed top-0 left-0 z-[95] grid place-items-center rounded-full border"
+        className="pointer-events-none fixed top-0 left-0 z-[10000] grid place-items-center rounded-full border"
         style={{ width: 36, height: 36, borderColor: "rgba(236,232,225,0.35)" }}
       >
         <span ref={text} className="t-label text-center !text-[0.62rem] !tracking-[0.16em] text-ink opacity-0" />
       </div>
-      <div ref={dot} className="pointer-events-none fixed top-0 left-0 z-[96] h-1.5 w-1.5 rounded-full bg-bone mix-blend-difference" />
+      <div ref={dot} className="pointer-events-none fixed top-0 left-0 z-[10001] h-1.5 w-1.5 rounded-full bg-bone mix-blend-difference" />
     </div>
   );
 }

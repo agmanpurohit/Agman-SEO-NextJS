@@ -9,6 +9,7 @@
 - [Work](https://agmanrajpurohit.com/work): case studies for dental and healthcare clinics, a multi-country finance website, local businesses and more, with Search Console and GA4 screenshots.
 - [Blog](https://agmanrajpurohit.com/blog): practical articles on SEO, local search and AI search.
 - [Free SEO tools](https://agmanrajpurohit.com/free-seo-tools): all of Agman's free tools in one place. No sign-up.
+- [Latest News](https://agmanrajpurohit.com/news): press releases and announcements, with media contact details. RSS: https://agmanrajpurohit.com/news/feed.xml
 
 ## Services for Indian businesses
 

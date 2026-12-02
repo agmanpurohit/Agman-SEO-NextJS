@@ -13,7 +13,7 @@ export default async function EditPageSeo({ searchParams }: { searchParams: Prom
   const { path = "" } = await searchParams;
   // Visitors only get the sign-in form (from SeoShell); nothing about pages is looked up.
   if (!(await isAdmin())) return <SeoShell section="pages" title="Edit page SEO">{null}</SeoShell>;
-  const page = (await listSitePages()).find((p) => p.path === path && !p.blog);
+  const page = (await listSitePages()).find((p) => p.path === path && !p.blog && !p.press);
   if (!page) notFound();
   const o = await getOverride(page.path);
   return (

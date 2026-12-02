@@ -60,7 +60,7 @@ export const LIMITS = { sections: 40, items: 24, html: 60_000, short: 160, text:
 // ── URLs ──
 /** First URL segments the site already uses (or reserves), so a page can't hide a real route. */
 export const RESERVED = [
-  "admin", "api", "blog", "contact", "experience", "work", "free-seo-tools", "seo-audit", "india",
+  "admin", "api", "blog", "news", "contact", "experience", "work", "free-seo-tools", "seo-audit", "india",
   "sitemap.xml", "robots.txt", "favicon.ico", "icon.svg", "manifest.webmanifest", "opengraph-image",
   "_next", "static", "public", "assets", "images", "fonts", "feed", "rss", "search", "login", "wp-admin", "wp-login.php",
 ];

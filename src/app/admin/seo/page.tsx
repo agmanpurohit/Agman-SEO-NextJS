@@ -71,7 +71,7 @@ export default async function SeoPagesPage() {
                       o?.customSchema && chip("Custom schema", "ember"),
                       o?.robotsIndex === false && chip("noindex", "warn"),
                       o?.robotsFollow === false && chip("nofollow", "warn"),
-                      (p.blog?.noindex || p.builder?.noindex) && chip("noindex", "warn"),
+                      (p.blog?.noindex || p.builder?.noindex || p.press?.noindex) && chip("noindex", "warn"),
                       sm && !sm.include ? chip("Not in sitemap", "warn") : chip("In sitemap", "good"),
                     ].filter(Boolean);
                     return (
@@ -87,7 +87,11 @@ export default async function SeoPagesPage() {
                           {o?.updatedAt && <p className="mt-1.5 text-[0.7rem] text-mute">Edited {new Date(o.updatedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })}</p>}
                         </td>
                         <td className="px-4 py-3 text-right whitespace-nowrap">
-                          {p.blog ? (
+                          {p.press ? (
+                            <Link href={`/admin/press/${p.press.id}`} className="link-u text-bone">
+                              Edit in press editor
+                            </Link>
+                          ) : p.blog ? (
                             <Link href={`/admin/blog/${p.blog.id}`} className="link-u text-bone">
                               Edit in blog editor
                             </Link>

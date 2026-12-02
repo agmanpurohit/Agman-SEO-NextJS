@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 async function editablePath(raw: unknown) {
   if (typeof raw !== "string") return null;
   const pages = await listSitePages();
-  const p = pages.find((x) => x.path === raw && !x.blog);
+  const p = pages.find((x) => x.path === raw && !x.blog && !x.press);
   return p?.path ?? null;
 }
 

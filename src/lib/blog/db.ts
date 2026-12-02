@@ -166,9 +166,12 @@ export async function savePost(input: PostInput, d: Derived, id?: number): Promi
     secondaryKeywords: input.secondaryKeywords,
     faq: JSON.stringify(input.faq),
     toc: JSON.stringify(d.toc),
-    // Publishing without a date means "now"; drafts keep whatever date was set.
-    publishedAt: input.status === "published" ? (input.publishedAt ?? new Date().toISOString()) : input.publishedAt,
+    // Drafts keep whatever date was set. Publishing without a date means "now", stamped by the
+    // database clock (see `stampNow`): an app-server clock even a second ahead of the database
+    // would make a new post briefly "scheduled" and cache a 404 for its URL.
+    publishedAt: input.publishedAt,
   };
+  const stampNow = input.status === "published" && !input.publishedAt;
   let rows: Row[];
   if (id) {
     const before = (await q`SELECT slug FROM blog_posts WHERE id = ${id}`) as { slug: string }[];
@@ -180,7 +183,7 @@ export async function savePost(input: PostInput, d: Derived, id?: number): Promi
       focus_keyword = ${v.focusKeyword}, secondary_keywords = ${v.secondaryKeywords}::text[], meta_title = ${v.metaTitle},
       meta_description = ${v.metaDescription}, canonical_url = ${v.canonicalUrl}, noindex = ${v.noindex}, nofollow = ${v.nofollow},
       og_title = ${v.ogTitle}, og_description = ${v.ogDescription}, og_image = ${v.ogImage}, faq = ${v.faq}::jsonb,
-      status = ${v.status}, published_at = ${v.publishedAt}, featured = ${v.featured}, word_count = ${d.wordCount},
+      status = ${v.status}, published_at = CASE WHEN ${stampNow} THEN now() ELSE ${v.publishedAt}::timestamptz END, featured = ${v.featured}, word_count = ${d.wordCount},
       reading_minutes = ${d.readingMinutes}, seo_score = ${d.seoScore}, updated_at = now()
       WHERE id = ${id} RETURNING *`) as Row[];
     if (before[0].slug !== v.slug) {
@@ -194,7 +197,7 @@ export async function savePost(input: PostInput, d: Derived, id?: number): Promi
       VALUES (${v.slug}, ${v.title}, ${v.excerpt}, ${v.contentMd}, ${v.contentFormat}, ${v.customSchema}, ${d.contentHtml}, ${v.toc}::jsonb, ${v.coverImage}, ${v.coverAlt},
       ${v.category}, ${v.tags}::text[], ${v.focusKeyword}, ${v.secondaryKeywords}::text[], ${v.metaTitle}, ${v.metaDescription},
       ${v.canonicalUrl}, ${v.noindex}, ${v.nofollow}, ${v.ogTitle}, ${v.ogDescription}, ${v.ogImage}, ${v.faq}::jsonb, ${v.status},
-      ${v.publishedAt}, ${v.featured}, ${d.wordCount}, ${d.readingMinutes}, ${d.seoScore}) RETURNING *`) as Row[];
+      CASE WHEN ${stampNow} THEN now() ELSE ${v.publishedAt}::timestamptz END, ${v.featured}, ${d.wordCount}, ${d.readingMinutes}, ${d.seoScore}) RETURNING *`) as Row[];
   }
   return toPost(rows[0]);
 }

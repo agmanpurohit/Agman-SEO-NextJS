@@ -1,5 +1,6 @@
 import "server-only";
 import { ensurePagesSchema } from "@/lib/pages/db";
+import { ensurePressSchema } from "@/lib/press/db";
 import { sql } from "@/lib/audit/db";
 import { ensureBlogSchema } from "@/lib/blog/db";
 import { ensureSiteSchema } from "@/lib/site/db";
@@ -57,12 +58,13 @@ export async function imageSize(buf: Buffer): Promise<{ width: number | null; he
 
 /** Where every media file is referenced, keyed by media id. */
 async function usageMap(): Promise<Map<string, MediaUsage[]>> {
-  await Promise.all([ensureSiteSchema(), ensurePagesSchema()]);
+  await Promise.all([ensureSiteSchema(), ensurePagesSchema(), ensurePressSchema()]);
   const q = sql();
-  const [postRows, pageRows, builtRows] = await Promise.all([
+  const [postRows, pageRows, builtRows, pressRows] = await Promise.all([
     q`SELECT id, title, content_md, cover_image, og_image, custom_schema FROM blog_posts`,
     q`SELECT path, og_image, custom_schema FROM seo_overrides`,
     q`SELECT id, title, og_image, sections::text AS sections, custom_schema FROM builder_pages`,
+    q`SELECT id, headline, cover_image, og_image, body_html, custom_schema FROM press_releases`,
   ]);
   const posts = postRows as { id: number; title: string; content_md: string; cover_image: string | null; og_image: string | null; custom_schema: string }[];
   const pages = pageRows as { path: string; og_image: string; custom_schema: string }[];
@@ -90,6 +92,13 @@ async function usageMap(): Promise<Map<string, MediaUsage[]>> {
     ids(b.og_image).forEach((id) => add(id, { kind: "page", label: b.title, href, where: "Social image" }));
     ids(b.sections).forEach((id) => add(id, { kind: "page", label: b.title, href, where: "On the page" }));
     ids(b.custom_schema).forEach((id) => add(id, { kind: "page", label: b.title, href, where: "Custom schema" }));
+  }
+  for (const r of pressRows as { id: number; headline: string; cover_image: string | null; og_image: string | null; body_html: string; custom_schema: string }[]) {
+    const href = `/admin/press/${r.id}`;
+    ids(r.cover_image).forEach((id) => add(id, { kind: "post", label: r.headline, href, where: "Press release image" }));
+    ids(r.og_image).forEach((id) => add(id, { kind: "post", label: r.headline, href, where: "Social image" }));
+    ids(r.body_html).forEach((id) => add(id, { kind: "post", label: r.headline, href, where: "In the release" }));
+    ids(r.custom_schema).forEach((id) => add(id, { kind: "post", label: r.headline, href, where: "Custom schema" }));
   }
   return map;
 }

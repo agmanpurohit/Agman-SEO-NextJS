@@ -38,7 +38,9 @@ export async function sitemapRows(): Promise<SitemapRow[]> {
     let reason: string | undefined;
     if (p.blog?.noindex) reason = "Post is set to noindex";
     else if (p.builder?.noindex) reason = "Page is set to noindex in the page builder";
+    else if (p.press?.noindex) reason = "Release is set to noindex";
     else if (p.blog && !isOwnUrl(p.blog.canonicalUrl, p.path)) reason = "Post canonical points elsewhere";
+    else if (p.press && !isOwnUrl(p.press.canonicalUrl, p.path)) reason = "Release canonical points elsewhere";
     else if (o?.robotsIndex === false) reason = "Set to noindex in the SEO manager";
     else if (o?.canonical && !isOwnUrl(o.canonical, p.path)) reason = "Canonical points to another URL";
     else if (r && !r.include) reason = "Excluded manually";
