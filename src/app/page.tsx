@@ -11,10 +11,13 @@ import { Closing } from "@/components/home/Closing";
 import { AuditTeaser } from "@/components/home/AuditTeaser";
 import { withSeo } from "@/lib/site/seo";
 import { PageSchema } from "@/components/seo/PageSchema";
+import { homeClosing } from "@/content/home";
 
 const TITLE = "Agman Rajpurohit | SEO Specialist in India";
+// Target keywords (keep exactly as written): seo specialist ahmedabad,
+// digital marketing consultant ahmedabad, business growth specialist ahmedabad.
 const DESCRIPTION =
-  "I'm Agman, an SEO specialist in Ahmedabad, India, working with clients worldwide. I grow organic traffic for clinics, finance brands and local businesses.";
+  "Agman Rajpurohit: SEO specialist Ahmedabad, digital marketing consultant Ahmedabad and business growth specialist Ahmedabad. More traffic, more leads.";
 
 export const generateMetadata = () => withSeo(pageMeta({
   title: TITLE,
@@ -37,7 +40,7 @@ export default function HomePage() {
       <SelectedWork />
       <JourneyPreview />
       <AuditTeaser />
-      <Closing />
+      <Closing body={homeClosing} />
     </>
   );
 }

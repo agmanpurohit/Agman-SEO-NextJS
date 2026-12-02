@@ -34,14 +34,38 @@ export function CaseCover({ c, className = "", size = "lg" }: { c: CaseStudy; cl
   const allShots = c.evidence?.flatMap((e) => e.shots) ?? [];
   const shot = allShots.find((s) => s.label.startsWith("Search Console")) ?? allShots[0];
 
+  const header = (
+    <div className="flex items-start justify-between gap-4">
+      <span className="t-label !text-bone">{c.type}</span>
+      <span className="shrink-0 text-right">
+        <span className={`block leading-none font-light tracking-[-0.04em] text-bone ${size === "lg" ? "text-[clamp(2.4rem,4.6vw,4.25rem)]" : "text-4xl"}`}>{c.metric.value}</span>
+        <span className="t-label mt-1.5 block !text-[0.6rem]">{c.metric.label}</span>
+      </span>
+    </div>
+  );
+
+  // Screenshot covers show the whole report, never cropped: label row, then the screenshot
+  // scaled to fit the space that's left, then the client logo. Stacked (not overlaid), so
+  // nothing covers the report whatever the card size or label length.
+  if (shot) {
+    return (
+      <div className={`relative isolate flex h-full w-full flex-col gap-3 overflow-hidden bg-ink-3 p-4 md:p-5 ${size === "lg" ? "lg:gap-4 lg:p-6" : ""} ${className}`}>
+        {header}
+        <div className="relative min-h-0 flex-1">
+          <Image src={shot.src} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-contain object-center" />
+        </div>
+        {c.client && (
+          <div className="shrink-0">
+            <ClientLogo client={c.client} size="sm" className="shadow-[0_10px_40px_rgba(0,0,0,0.45)]" />
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className={`relative isolate h-full w-full overflow-hidden bg-ink-3 ${className}`}>
-      {shot ? (
-        <div data-cover-bg className="absolute -inset-x-[4%] inset-y-0">
-          <Image src={shot.src} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover object-[50%_75%] opacity-80 grayscale-[30%]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/30 to-ink/60" />
-        </div>
-      ) : (
+      {(
       <div data-cover-bg className="absolute -inset-x-[8%] inset-y-0">
         <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
           {bars.map((b, i) => (
@@ -70,13 +94,7 @@ export function CaseCover({ c, className = "", size = "lg" }: { c: CaseStudy; cl
         </div>
       )}
 
-      <div className="absolute top-5 right-5 left-5 flex items-start justify-between gap-4">
-        <span className="t-label !text-bone">{c.type}</span>
-        <span className="text-right">
-          <span className={`block leading-none font-light tracking-[-0.04em] text-bone ${size === "lg" ? "text-[clamp(2.4rem,4.6vw,4.25rem)]" : "text-4xl"}`}>{c.metric.value}</span>
-          <span className="t-label mt-1.5 block !text-[0.6rem]">{c.metric.label}</span>
-        </span>
-      </div>
+      <div className="absolute top-5 right-5 left-5">{header}</div>
     </div>
   );
 }

@@ -11,10 +11,10 @@ export function Signals() {
           <SectionLabel index="03">Ranking signals</SectionLabel>
         </div>
         <SplitReveal as="h2" id="signals-title" className="t-h2 col-span-4 md:col-span-7">
-          Numbers from real accounts, not projections.
+          A business growth specialist Ahmedabad brands can verify: real numbers, not projections.
         </SplitReveal>
         <Reveal as="p" className="t-body col-span-4 self-end md:col-span-4 md:col-start-9">
-          Taken from Search Console, GA4, Google Business Profile and client records. Clients stay anonymous; the work speaks for itself.
+          Taken from Search Console, GA4, Google Business Profile and client records, so you can judge a business growth specialist Ahmedabad by results rather than promises. Clients stay anonymous; the work speaks for itself.
         </Reveal>
       </div>
 

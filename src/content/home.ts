@@ -5,7 +5,7 @@
 export const hero = {
   eyebrow: "SEO · GEO · AEO — Ahmedabad, India",
   intro:
-    "I'm an SEO and digital marketing specialist based in Ahmedabad, India, working with clients worldwide. I grow organic traffic, shape content that AI answer engines can understand and cite, and build the WordPress fixes myself instead of waiting in a dev queue.",
+    "I'm an SEO specialist Ahmedabad businesses can hire directly, and I work with clients worldwide. I grow organic traffic, shape content that AI answer engines can understand and cite, and build the WordPress fixes myself instead of waiting in a dev queue.",
   primaryCta: { label: "See the work", href: "/work" },
   secondaryCta: { label: "Download CV" },
 };
@@ -13,7 +13,7 @@ export const hero = {
 export const approach = {
   label: "The approach",
   statement:
-    "Every website is read twice. Once by a person deciding whether to trust it, and once by a machine deciding whether to show it. I came to search through computer applications, full-stack development and ethical hacking, so I look at a site the way a crawler does: what it can reach, what it understands, and what it ignores. Today that machine isn't only Google. It's ChatGPT, Perplexity and Gemini too, and my job is to make sure all of them understand what a business does and who it's for.",
+    "Every website is read twice. Once by a person deciding whether to trust it, and once by a machine deciding whether to show it. I came to search through computer applications, full-stack development and ethical hacking, so I look at a site the way a crawler does: what it can reach, what it understands, and what it ignores. Today that machine isn't only Google. It's ChatGPT, Perplexity and Gemini too. As a digital marketing consultant Ahmedabad companies work with, my job is to make sure all of them understand what a business does and who it's for.",
   principles: [
     {
       title: "Structure before content",
@@ -104,3 +104,7 @@ export const closing = {
   body: "I work with businesses around the world on SEO, web and paid media, remotely from Ahmedabad, India. I can start right away, and I'm also open to full-time remote roles.",
   primary: { label: "Let's talk", href: "/contact" },
 };
+
+/** Homepage closing text (other pages keep the general `closing.body`). */
+export const homeClosing =
+  "Whether you need an SEO specialist Ahmedabad teams can rely on, a digital marketing consultant Ahmedabad founders can talk to directly, or a business growth specialist Ahmedabad brands can measure, I can start right away. I also work with businesses around the world, remotely.";

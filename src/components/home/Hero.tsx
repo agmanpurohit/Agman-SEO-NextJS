@@ -153,7 +153,7 @@ export function Hero() {
               <span translate="no" className="notranslate block text-xl font-semibold tracking-tight md:text-2xl">
                 {site.name}
               </span>{" "}
-              <span className="t-label mt-1 block">{site.role}</span>
+              <span className="t-label mt-1 block">SEO Specialist Ahmedabad · Digital Marketing</span>
               <span className="sr-only"> — {site.tagline}</span>
             </h1>
             <p className="t-body col-span-4 max-w-[38rem] text-[1.02rem] md:col-span-5 md:col-start-5" data-hero-fade>

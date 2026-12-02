@@ -151,7 +151,7 @@ export function CaseModal({
               {c.industry}
             </p>
 
-            <div data-m className="mt-10 aspect-[16/8] w-full border border-line">
+            <div data-m className="mt-10 aspect-square w-full border border-line sm:aspect-[16/9] lg:aspect-[16/8]">
               <CaseCover c={c} />
             </div>
 

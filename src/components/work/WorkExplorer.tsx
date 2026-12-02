@@ -158,7 +158,7 @@ export function WorkExplorer() {
               aria-haspopup="dialog"
               aria-label={`${c.client ? `${c.client.name}: ` : ""}${c.title}. View case study`}
             >
-              <div data-frame className="relative aspect-[4/3] overflow-hidden border border-line transition-colors duration-500 group-hover:border-ember/60">
+              <div data-frame className="relative aspect-square overflow-hidden sm:aspect-[4/3] border border-line transition-colors duration-500 group-hover:border-ember/60">
                 <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]">
                   <CaseCover c={c} size="sm" />
                 </div>

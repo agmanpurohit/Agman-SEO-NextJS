@@ -34,8 +34,8 @@ export function Disciplines() {
         <div className="col-span-4 md:col-span-12">
           <SectionLabel index="02">Disciplines</SectionLabel>
         </div>
-        <SplitReveal as="h2" id="disciplines-title" className="t-h2 col-span-4 max-w-[22ch] md:col-span-10">
-          Five ways I help a business get found, chosen and contacted.
+        <SplitReveal as="h2" id="disciplines-title" className="t-h2 col-span-4 max-w-[26ch] md:col-span-10">
+          Five ways a digital marketing consultant Ahmedabad businesses trust gets them found, chosen and contacted.
         </SplitReveal>
       </div>
 
